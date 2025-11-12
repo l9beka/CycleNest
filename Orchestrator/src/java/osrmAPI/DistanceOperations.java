@@ -54,13 +54,20 @@ public class DistanceOperations {
     /**
      * Retrieves representation of an instance of osrmAPI.DistanceOperations
      *
+     * @param x
+     * @param y
      * @return an instance of java.lang.String
+     * @throws com.fasterxml.jackson.core.JsonProcessingException
      *
      */
     @GET
     @Produces(javax.ws.rs.core.MediaType.APPLICATION_JSON)
-    public String getJson(@QueryParam("loc1") String x, @QueryParam("loc2") String y) {
+    
+    // http://localhost:8080/Orchestrator/webresources/distance?loc1=inputlocation&loc2=inputlocation
+    
+    public String getJson(@QueryParam("loc1") String x, @QueryParam("loc2") String y) throws JsonProcessingException {
         String message = "";
+        
         try {
 
             // Build URI using URIBuilder class.
@@ -80,11 +87,13 @@ public class DistanceOperations {
             if (response.statusCode() == 200) {
                 OSRMInfo distance = mapper.readValue(response.body(), OSRMInfo.class);
                 message = String.valueOf(distance.getDistances()[0][0]);
+                
             }
 
         } catch (URISyntaxException | IOException | InterruptedException ex) {
             Logger.getLogger(DistanceOperations.class.getName()).log(Level.SEVERE, null, ex);
         }
+        //return mapper.writeValueAsString(distance.getDistances()[0][0]);
         return "The distance to a requested item is: " + message + " meters";
 
     }
