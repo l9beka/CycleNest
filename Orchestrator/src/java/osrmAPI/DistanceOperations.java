@@ -25,6 +25,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.ws.rs.QueryParam;
 import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.Response;
 
@@ -54,18 +55,17 @@ public class DistanceOperations {
      * Retrieves representation of an instance of osrmAPI.DistanceOperations
      *
      * @return an instance of java.lang.String
-     * 
+     *
      */
     @GET
     @Produces(javax.ws.rs.core.MediaType.APPLICATION_JSON)
-    public String getJson()  {
+    public String getJson(@QueryParam("loc1") String x, @QueryParam("loc2") String y) {
         String message = "";
         try {
-            
-            
+
             // Build URI using URIBuilder class.
-            URI uri = new URI(url + exampleLocations + "?sources=0&destinations=1&annotations=distance");
-            
+            URI uri = new URI(url + x + ";" + y + "?sources=0&destinations=1&annotations=distance");
+
             HttpRequest request = HttpRequest.newBuilder() // Build the request
                     .uri(uri)
                     .timeout(Duration.ofSeconds(5))// set URI
@@ -73,7 +73,7 @@ public class DistanceOperations {
                     .build(); // then build
             // Send request and get response
             // Handle the exception using loggers with level SEVERE if the API could ne reached or the response could not be read.
-            
+
             HttpResponse<String> response;
             response = client.send(request, HttpResponse.BodyHandlers.ofString()); // look closely at how the request is sent
             // Display the response body
@@ -81,12 +81,11 @@ public class DistanceOperations {
                 OSRMInfo distance = mapper.readValue(response.body(), OSRMInfo.class);
                 message = String.valueOf(distance.getDistances()[0][0]);
             }
-            
-        }catch (URISyntaxException | IOException | InterruptedException ex) {
+
+        } catch (URISyntaxException | IOException | InterruptedException ex) {
             Logger.getLogger(DistanceOperations.class.getName()).log(Level.SEVERE, null, ex);
         }
         return "The distance to a requested item is: " + message + " meters";
 
-    
     }
 }
