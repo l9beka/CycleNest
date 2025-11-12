@@ -42,12 +42,12 @@ public class DistanceOperations {
 
     private static final String url = "http://router.project-osrm.org/table/v1/driving/";
     private static final String exampleLocations = "-1.1495849512613476,52.95643779906744;-1.182803968579901,52.91243769174898";
+     // Declare object mapper
     private static final ObjectMapper mapper = new ObjectMapper();
+    
     private static final HttpClient client = HttpClient.newHttpClient();
 
-    /**
-     * Creates a new instance of DistanceInfo
-     */
+   // You must have a No-Arguments consructor. Otherwise, your web service will throw an error. 
     public DistanceOperations() {
     }
 
@@ -62,14 +62,15 @@ public class DistanceOperations {
      */
     @GET
     @Produces(javax.ws.rs.core.MediaType.APPLICATION_JSON)
-    
+    // the user request shoud be in this format
+    // MUST FOLLOW OSRM API's lon,lat format
     // http://localhost:8080/Orchestrator/webresources/distance?loc1=inputlocation&loc2=inputlocation
     
     public String getJson(@QueryParam("loc1") String x, @QueryParam("loc2") String y) throws JsonProcessingException {
         String message = "";
         
         try {
-
+            
             // Build URI using URIBuilder class.
             URI uri = new URI(url + x + ";" + y + "?sources=0&destinations=1&annotations=distance");
 
