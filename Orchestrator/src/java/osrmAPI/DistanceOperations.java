@@ -37,19 +37,19 @@ import javax.ws.rs.core.Response;
 @Path("distance")
 public class DistanceOperations {
 
-    @Context
-    private UriInfo context;
+            @Context
+            private UriInfo context;
 
-    private static final String url = "http://router.project-osrm.org/table/v1/driving/";
-    private static final String exampleLocations = "-1.1495849512613476,52.95643779906744;-1.182803968579901,52.91243769174898";
-     // Declare object mapper
-    private static final ObjectMapper mapper = new ObjectMapper();
-    
-    private static final HttpClient client = HttpClient.newHttpClient();
+            private static final String url = "http://router.project-osrm.org/table/v1/driving/";
+            private static final String exampleLocations = "-1.1495849512613476,52.95643779906744;-1.182803968579901,52.91243769174898";
+            // Declare object mapper
+            private static final ObjectMapper mapper = new ObjectMapper();
 
-   // You must have a No-Arguments consructor. Otherwise, your web service will throw an error. 
-    public DistanceOperations() {
-    }
+            private static final HttpClient client = HttpClient.newHttpClient();
+
+            // You must have a No-Arguments consructor. Otherwise, your web service will throw an error. 
+            public DistanceOperations() {
+            }
 
     /**
      * Retrieves representation of an instance of osrmAPI.DistanceOperations
@@ -65,12 +65,12 @@ public class DistanceOperations {
     // the user request shoud be in this format
     // MUST FOLLOW OSRM API's lon,lat format
     // http://localhost:8080/Orchestrator/webresources/distance?loc1=inputlocation&loc2=inputlocation
-    
+
     public String getJson(@QueryParam("loc1") String x, @QueryParam("loc2") String y) throws JsonProcessingException {
         String message = "";
-        
+
         try {
-            
+
             // Build URI using URIBuilder class.
             URI uri = new URI(url + x + ";" + y + "?sources=0&destinations=1&annotations=distance");
 
@@ -88,14 +88,14 @@ public class DistanceOperations {
             if (response.statusCode() == 200) {
                 OSRMInfo distance = mapper.readValue(response.body(), OSRMInfo.class);
                 message = String.valueOf(distance.getDistances()[0][0]);
-                
-            }
 
+            }
+            //TODO: add more exceptions and messages to them
         } catch (URISyntaxException | IOException | InterruptedException ex) {
             Logger.getLogger(DistanceOperations.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //return mapper.writeValueAsString(distance.getDistances()[0][0]);
-        return "The distance to a requested item is: " + message + " meters";
+        return mapper.writeValueAsString(message);
+        //return "The distance to a requested item is: " + message + " meters";
 
     }
 }
