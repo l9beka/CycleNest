@@ -8,20 +8,20 @@ package osrmAPI;
  *
  * @author young
  */
-public class OSRMInfo {
+public class OSRM {
     
     private String code;
-    private long[][] distances;
+    private double[][] distances;
     private Destination[] destinations;
     private Destination[] sources;
     
-    public OSRMInfo(){}
+    public OSRM(){}
 
     public String getCode() { return code; }
     public void setCode(String value) { this.code = value; }
 
-    public long[][] getDistances() { return distances; }
-    public void setDistances(long[][] value) { this.distances = value; }
+    public double[][] getDistances() { return distances; }
+    public void setDistances(double[][] value) { this.distances = value; }
 
     public Destination[] getDestinations() { return destinations; }
     public void setDestinations(Destination[] value) { this.destinations = value; }
