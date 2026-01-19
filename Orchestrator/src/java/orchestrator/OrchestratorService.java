@@ -34,14 +34,14 @@ public class OrchestratorService {
     private static final String ITEM_CONTAINER = "Items";
     private static final String REQUEST_CONTAINER = "Requests";
 
-    CosmosClient client = new CosmosClientBuilder()
+    private static final CosmosClient client = new CosmosClientBuilder()
             .endpoint(ENDPOINT)
             .key(KEY)
             .consistencyLevel(ConsistencyLevel.EVENTUAL)
             .buildClient();
 
-    CosmosContainer container = client.getDatabase(DATABASE_NAME).getContainer(ITEM_CONTAINER);
-    CosmosContainer container2 = client.getDatabase(DATABASE_NAME).getContainer(REQUEST_CONTAINER);
+    private static final CosmosContainer container = client.getDatabase(DATABASE_NAME).getContainer(ITEM_CONTAINER);
+    private static final CosmosContainer container2 = client.getDatabase(DATABASE_NAME).getContainer(REQUEST_CONTAINER);
 
     @GET
     @Path("/items")
@@ -115,16 +115,15 @@ public class OrchestratorService {
     @Path("/requests/{id}/cancel")
     @Produces(MediaType.APPLICATION_JSON)
     public Response cancelRequest(@PathParam("id") String itemId) {
-        try{
-        Request request = container2.readItem(itemId, new PartitionKey(itemId), Request.class).getItem();
+        try {
+            Request request = container2.readItem(itemId, new PartitionKey(itemId), Request.class).getItem();
 
-        request.setStatus("cancelled");
+            request.setStatus("cancelled");
 
-        container2.replaceItem(request, itemId, new PartitionKey(itemId), new CosmosItemRequestOptions());
+            container2.replaceItem(request, itemId, new PartitionKey(itemId), new CosmosItemRequestOptions());
 
-        return Response.ok("Success: Request cancelled for  " + itemId).build();
-        }
-        catch (CosmosException e) {
+            return Response.ok("Success: Request cancelled for  " + itemId).build();
+        } catch (CosmosException e) {
             if (e.getStatusCode() == 404) {
                 return Response.status(404).entity("Error: No request found for item " + itemId).build();
             }
@@ -134,7 +133,6 @@ public class OrchestratorService {
         }
     }
 }
-
 
 //curl -X GET "http://localhost:8080/Orchestrator/webresources/orchestrator/items"
 //curl -X GET "http://localhost:8080/Orchestrator/webresources/orchestrator/items?location=London"
