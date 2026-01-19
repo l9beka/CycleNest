@@ -16,7 +16,16 @@ public class ApplicationConfig extends javax.ws.rs.core.Application {
     @Override
     public Set<Class<?>> getClasses() {
         Set<Class<?>> resources = new java.util.HashSet<>();
-        addRestResourceClasses(resources);
+        resources.add(orchestrator.OrchestratorService.class);
+        
+        // Add Jackson Provider if you are using it
+        try {
+            resources.add(Class.forName("com.fasterxml.jackson.jaxrs.json.JacksonJaxbJsonProvider"));
+        } catch (ClassNotFoundException ex) {
+            // Ignore if not found, but it helps debug
+            System.out.println("Warning: Jackson Provider not found in classpath");
+        }
+        
         return resources;
     }
 
@@ -27,6 +36,7 @@ public class ApplicationConfig extends javax.ws.rs.core.Application {
      * If required, comment out calling this method in getClasses().
      */
     private void addRestResourceClasses(Set<Class<?>> resources) {
+        resources.add(orchestrator.OrchestratorService.class);
     }
     
 }

@@ -12,9 +12,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class Item {
 
-    private String id;
 
-    @JsonProperty("item_id")
+
+    @JsonProperty("id")
     private String itemId;
 
     @JsonProperty("owner_id")
@@ -39,23 +39,14 @@ public class Item {
     public Item() {
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
+   
     public String getItemId() {
         return itemId;
     }
 
     public void setItemId(String itemId) {
         this.itemId = itemId;
-        if (this.id == null) {
-            this.id = itemId;
-        }
+     
     }
 
     public String getOwnerId() {

@@ -16,7 +16,7 @@ import java.time.Duration;
  */
 public class DistanceOperations {
 
-    private static final String url = "http://router.project-osrm.org/table/v1/driving/";
+    private static final String OSRM_URL = "http://router.project-osrm.org/table/v1/driving/";
 
     // Declare object mapper
     private static final ObjectMapper mapper = new ObjectMapper();
@@ -26,7 +26,7 @@ public class DistanceOperations {
     public static double distanceToItem(double userLon, double userLat, double itemLon, double itemLat) throws Exception {
 
         String coordinates = userLon + "," + userLat + ";" + itemLon + "," + itemLat;
-        String uriString = url + coordinates + "sources=0&destinations=1&annotations=distance";
+        String uriString = OSRM_URL + coordinates + "?sources=0&destinations=1&annotations=distance";
 
         HttpRequest request = HttpRequest.newBuilder() // Build the request
                 .uri(new URI(uriString))
@@ -40,7 +40,7 @@ public class DistanceOperations {
         if (response.statusCode() == 200) {
             OSRM distance = mapper.readValue(response.body(), OSRM.class);
             if (distance.getDistances() != null && distance.getDistances().length > 0) {
-                return distance.getDistances()[0][1];
+                return distance.getDistances()[0][0];
 
             }
         }
