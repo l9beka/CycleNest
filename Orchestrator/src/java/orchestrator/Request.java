@@ -12,30 +12,28 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class Request {
 
-    private String id; 
+  
 
-    @JsonProperty("request_id")
+    @JsonProperty("id")
     private String requestId;
 
     @JsonProperty("item_id")
     private String itemId;
 
-    @JsonProperty("user_id")
-    private String userId;
-
+    
+    @JsonProperty("status")
     private String status; 
 
     public Request() {
     }
-
-    // Getters and Setters
-    public String getId() {
-        return id;
+    public Request(String itemId) {
+        
+        this.requestId = itemId;       
+        this.itemId = itemId;
+        this.status = "pending";
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+   
 
     public String getRequestId() {
         return requestId;
@@ -43,9 +41,7 @@ public class Request {
 
     public void setRequestId(String requestId) {
         this.requestId = requestId;
-        if (this.id == null) {
-            this.id = requestId; 
-        }
+       
     }
 
     public String getItemId() {
@@ -54,14 +50,6 @@ public class Request {
 
     public void setItemId(String itemId) {
         this.itemId = itemId;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
     }
 
     public String getStatus() {
